@@ -2,27 +2,31 @@ class Solution {
 public:
     int lengthOfLongestSubstring(string s) {
         int n = s.size();
-        if(n < 2)return n;
-        int left = 0;
-        int ans = 1;
-        unordered_map<char,int> seen;
-        seen[s[0]] = 0;
+        int idx = 0, curr = 0, ans = 0;
+        if (n < 2)
+            return n;
+        unordered_set<char> seen;
 
-        for(int i = 1; i < n; i++){
-            char ch = s[i];
-
-
-            // cout<<"i : "<<i<<"\tleft : "<< left<<endl;
-            if(seen.count(ch)){
-                left = max(left,seen[ch] + 1);
+        for (int i = 0; i < n; i++) {
+            if (!seen.count(s[i])) {
+                seen.insert(s[i]);
+                curr++;
+                ans = max(curr, ans);
             }
 
-            ans = max(ans,(i - left)+1);
+            else {
+                while (s[idx] != s[i]) {
+                    seen.erase(s[idx]);
+                    idx++;
+                }
 
-            seen[ch] = i;
+                idx++;
+                curr = (i - idx) + 1;
+            }
+            // cout << "i = " << i << "\t" << "curr : " << curr <<"\tidx : "<<idx << "\tseen :";
+            // for(auto item : seen)cout<<item;
+            // cout<<endl;
         }
-
-
 
         return ans;
     }
