@@ -7,17 +7,21 @@ public:
         int m = matrix.size();
         int n = matrix[0].size();
 
-        int i = 0, j = n - 1;
+        for (int i = 0; i < m; i++) {
+            int colStart = 0;
+            int colEnd = n - 1;
 
-        while (i < m && j >= 0) {
-            if (matrix[i][j] == target)
-                return true;
+            while (colStart <= colEnd) {
+                int colMid = colStart + (colEnd - colStart) / 2;
 
-            else if (matrix[i][j] > target)
-                j--;
+                if (matrix[i][colMid] == target)
+                    return true;
 
-            else
-                i++;
+                if (matrix[i][colMid] > target)
+                    colEnd = colMid - 1;
+                else
+                    colStart = colMid + 1;
+            }
         }
 
         return false;
